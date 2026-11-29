@@ -1,0 +1,17 @@
+server.port: 8080
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:19092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+gateway:
+  api-keys: ${GATEWAY_API_KEYS:dev-key}
+  rag-base-url: ${RAG_BASE_URL:http://localhost:8000}
+  ingest-topic: documents.ingest
+  rate-limit-per-minute: 60
+  upstream-timeout: 20s
+management.endpoints.web.exposure.include: health,info
