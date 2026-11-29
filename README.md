@@ -1,3 +1,5 @@
+![CI](https://github.com/SimaKogan/rag-atlas/actions/workflows/ci.yml/badge.svg)
+
 # Atlas RAG
 
 Production-shaped Retrieval-Augmented Generation service. FastAPI backend, Gemini on Vertex AI,
