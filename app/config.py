@@ -17,6 +17,19 @@ class Settings(BaseSettings):
     kafka_topic: str = "documents.ingest"
     top_k: int = 4
     min_score: float | None = None
+    image_model: str = "imagen-4.0-generate-001"
+    publish_mode: str = "dry-run"  # dry-run | meta
+    autopilot: bool = False  # background loop: plan, approve and publish by itself
+    auto_approve: bool = False
+    public_base_url: str = "http://localhost:8000"  # Meta downloads images from here (must be public https)
+    graph_version: str = "v21.0"
+    meta_page_id: str = ""
+    meta_ig_user_id: str = ""
+    meta_page_token: str = ""
+    meta_verify_token: str = ""
+    meta_app_secret: str = ""
+    media_dir: str = "media"
+    data_dir: str = "data"
     chunk_words: int = 120
     chunk_overlap: int = 30
 

@@ -31,3 +31,10 @@ services:
       GATEWAY_API_KEYS: ${GATEWAY_API_KEYS:-dev-key}
     ports: ["8080:8080"]
     depends_on: [redpanda, api]
+  web:
+    build: ./web
+    environment:
+      GATEWAY_URL: http://gateway:8080
+      GATEWAY_API_KEY: ${GATEWAY_API_KEYS:-dev-key}
+    ports: ["3000:3000"]
+    depends_on: [gateway]

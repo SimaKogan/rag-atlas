@@ -76,6 +76,22 @@ class VertexProvider:
             config=self.types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0.1),
         )
         return (res.text or "").strip() or REFUSAL
+    def complete_json(self, system: str, prompt: str):
+        import json
+
+        res = self.client.models.generate_content(
+            model=self.s.gen_model, contents=prompt,
+            config=self.types.GenerateContentConfig(
+                system_instruction=system, response_mime_type="application/json", temperature=0.8),
+        )
+        return json.loads(res.text)
+
+    def generate_image(self, prompt: str) -> bytes:
+        res = self.client.models.generate_images(
+            model=self.s.image_model, prompt=prompt,
+            config=self.types.GenerateImagesConfig(number_of_images=1, aspect_ratio="1:1"),
+        )
+        return res.generated_images[0].image.image_bytes
 
 
 def get_provider(s: Settings):

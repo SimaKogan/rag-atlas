@@ -52,4 +52,7 @@ Instead of brittle exact-match checks, `tests/test_rag_eval.py` asserts properti
 valid citations, correct refusal) over repeated runs and requires a pass-rate threshold (`EVAL_RUNS`, `EVAL_PASS_RATE`).
 
 ## Roadmap
-Next.js client, LLM-as-judge faithfulness scoring, Vertex AI Vector Search backend.
+LLM-as-judge faithfulness scoring, Vertex AI Vector Search backend.
+
+## Web client
+Next.js chat UI in [`web/`](web/). Route handlers proxy to the gateway so the API key stays server-side.
